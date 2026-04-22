@@ -62,37 +62,37 @@ const TransactionList: React.FC = () => {
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={handlePrevMonth}
-            className="p-2 hover:bg-bg-light rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <svg className="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <h2 className="text-xl font-bold text-text-primary">
+          <h2 className="text-xl font-bold text-gray-900">
             {year}年 {monthNames[month]}
           </h2>
           <button
             onClick={handleNextMonth}
-            className="p-2 hover:bg-bg-light rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <svg className="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-success/10 rounded-xl p-4 text-center">
-            <p className="text-sm text-text-secondary mb-1">收入</p>
-            <p className="text-xl font-bold text-success">+¥{stats.income.toFixed(2)}</p>
+          <div className="bg-green-50 rounded-xl p-4 text-center">
+            <p className="text-sm text-gray-500 mb-1">收入</p>
+            <p className="text-xl font-bold text-green-600">+¥{stats.income.toFixed(2)}</p>
           </div>
-          <div className="bg-danger/10 rounded-xl p-4 text-center">
-            <p className="text-sm text-text-secondary mb-1">支出</p>
-            <p className="text-xl font-bold text-danger">-¥{stats.expense.toFixed(2)}</p>
+          <div className="bg-red-50 rounded-xl p-4 text-center">
+            <p className="text-sm text-gray-500 mb-1">支出</p>
+            <p className="text-xl font-bold text-red-600">-¥{stats.expense.toFixed(2)}</p>
           </div>
-          <div className={`rounded-xl p-4 text-center ${stats.balance >= 0 ? 'bg-primary/10' : 'bg-warning/10'}`}>
-            <p className="text-sm text-text-secondary mb-1">结余</p>
-            <p className={`text-xl font-bold ${stats.balance >= 0 ? 'text-primary' : 'text-warning'}`}>
+          <div className={`rounded-xl p-4 text-center ${stats.balance >= 0 ? 'bg-blue-50' : 'bg-amber-50'}`}>
+            <p className="text-sm text-gray-500 mb-1">结余</p>
+            <p className={`text-xl font-bold ${stats.balance >= 0 ? 'text-blue-600' : 'text-amber-600'}`}>
               {stats.balance >= 0 ? '+' : ''}¥{stats.balance.toFixed(2)}
             </p>
           </div>
@@ -100,13 +100,13 @@ const TransactionList: React.FC = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-lg font-bold text-text-primary mb-4">交易记录</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">交易记录</h3>
         
         {groupedTransactions.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">📝</div>
-            <p className="text-text-secondary">暂无交易记录</p>
-            <p className="text-sm text-text-secondary mt-2">去记一笔吧！</p>
+            <p className="text-gray-500">暂无交易记录</p>
+            <p className="text-sm text-gray-400 mt-2">去记一笔吧！</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -117,10 +117,10 @@ const TransactionList: React.FC = () => {
               return (
                 <div key={date}>
                   <div className="flex items-center justify-between mb-2 px-2">
-                    <span className="text-sm font-medium text-text-secondary">{formatDate(date)}</span>
+                    <span className="text-sm font-medium text-gray-500">{formatDate(date)}</span>
                     <div className="flex gap-4 text-sm">
-                      {dayIncome > 0 && <span className="text-success">收入 +¥{dayIncome.toFixed(2)}</span>}
-                      {dayExpense > 0 && <span className="text-danger">支出 -¥{dayExpense.toFixed(2)}</span>}
+                      {dayIncome > 0 && <span className="text-green-600">收入 +¥{dayIncome.toFixed(2)}</span>}
+                      {dayExpense > 0 && <span className="text-red-600">支出 -¥{dayExpense.toFixed(2)}</span>}
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -129,7 +129,7 @@ const TransactionList: React.FC = () => {
                       return (
                         <div
                           key={transaction.id}
-                          className={`flex items-center justify-between p-4 rounded-xl transition-all ${deleteConfirm === transaction.id ? 'bg-danger/10 border border-danger/30' : 'bg-bg-light hover:bg-bg-light/80'}`}
+                          className={`flex items-center justify-between p-4 rounded-xl transition-all ${deleteConfirm === transaction.id ? 'bg-red-50 border border-red-200' : 'bg-gray-100 hover:bg-gray-50'}`}
                         >
                           <div className="flex items-center gap-4">
                             <div 
@@ -139,19 +139,19 @@ const TransactionList: React.FC = () => {
                               {category?.icon}
                             </div>
                             <div>
-                              <p className="font-medium text-text-primary">{category?.name}</p>
+                              <p className="font-medium text-gray-900">{category?.name}</p>
                               {transaction.note && (
-                                <p className="text-sm text-text-secondary">{transaction.note}</p>
+                                <p className="text-sm text-gray-500">{transaction.note}</p>
                               )}
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className={`font-bold text-lg ${transaction.type === 'income' ? 'text-success' : 'text-danger'}`}>
+                            <span className={`font-bold text-lg ${transaction.type === 'income' ? 'text-green-600' : 'text-red-600'}`}>
                               {transaction.type === 'income' ? '+' : '-'}¥{transaction.amount.toFixed(2)}
                             </span>
                             <button
                               onClick={() => handleDelete(transaction.id)}
-                              className={`p-2 rounded-lg transition-colors ${deleteConfirm === transaction.id ? 'bg-danger text-white' : 'text-text-secondary hover:text-danger hover:bg-danger/10'}`}
+                              className={`p-2 rounded-lg transition-colors ${deleteConfirm === transaction.id ? 'bg-red-500 text-white' : 'text-gray-400 hover:text-red-600 hover:bg-red-50'}`}
                             >
                               {deleteConfirm === transaction.id ? (
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
