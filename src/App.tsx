@@ -30,10 +30,10 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-bg-light flex flex-col">
+    <div className="min-h-screen bg-slate-100 flex flex-col w-full max-w-md mx-auto shadow-2xl">
       <Header title={getTitle()} />
       
-      <main className="flex-1 max-w-lg w-full mx-auto px-4 py-6 pb-28">
+      <main className="flex-1 w-full px-4 py-6 pb-28">
         {renderContent()}
       </main>
       

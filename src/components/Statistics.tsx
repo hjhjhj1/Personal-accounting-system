@@ -30,10 +30,10 @@ const Statistics: React.FC = () => {
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white p-3 rounded-lg shadow-lg border border-border">
-          <p className="font-medium text-text-primary">{payload[0].name}</p>
-          <p className="text-danger font-bold">¥{payload[0].value.toFixed(2)}</p>
-          <p className="text-text-secondary text-sm">{payload[0].payload.percentage.toFixed(1)}%</p>
+        <div className="bg-white p-3 rounded-lg shadow-lg border border-gray-200">
+          <p className="font-medium text-gray-900">{payload[0].name}</p>
+          <p className="text-red-600 font-bold">¥{payload[0].value.toFixed(2)}</p>
+          <p className="text-gray-500 text-sm">{payload[0].payload.percentage.toFixed(1)}%</p>
         </div>
       );
     }
@@ -47,7 +47,7 @@ const Statistics: React.FC = () => {
           {payload.map((entry: any, index: number) => (
             <div key={`legend-${index}`} className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: entry.color }} />
-              <span className="text-sm text-text-secondary">{entry.value}</span>
+              <span className="text-sm text-gray-500">{entry.value}</span>
             </div>
           ))}
         </div>
@@ -69,37 +69,37 @@ const Statistics: React.FC = () => {
         <div className="flex items-center justify-between mb-6">
           <button
             onClick={handlePrevMonth}
-            className="p-2 hover:bg-bg-light rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <svg className="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <h2 className="text-xl font-bold text-text-primary">
+          <h2 className="text-xl font-bold text-gray-900">
             {year}年 {monthNames[month]} 统计
           </h2>
           <button
             onClick={handleNextMonth}
-            className="p-2 hover:bg-bg-light rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <svg className="w-6 h-6 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-success/10 rounded-xl p-4 text-center">
-            <p className="text-sm text-text-secondary mb-1">总收入</p>
-            <p className="text-2xl font-bold text-success">¥{stats.income.toFixed(2)}</p>
+          <div className="bg-green-50 rounded-xl p-4 text-center">
+            <p className="text-sm text-gray-500 mb-1">总收入</p>
+            <p className="text-2xl font-bold text-green-600">¥{stats.income.toFixed(2)}</p>
           </div>
-          <div className="bg-danger/10 rounded-xl p-4 text-center">
-            <p className="text-sm text-text-secondary mb-1">总支出</p>
-            <p className="text-2xl font-bold text-danger">¥{stats.expense.toFixed(2)}</p>
+          <div className="bg-red-50 rounded-xl p-4 text-center">
+            <p className="text-sm text-gray-500 mb-1">总支出</p>
+            <p className="text-2xl font-bold text-red-600">¥{stats.expense.toFixed(2)}</p>
           </div>
-          <div className={`rounded-xl p-4 text-center ${stats.balance >= 0 ? 'bg-primary/10' : 'bg-warning/10'}`}>
-            <p className="text-sm text-text-secondary mb-1">结余</p>
-            <p className={`text-2xl font-bold ${stats.balance >= 0 ? 'text-primary' : 'text-warning'}`}>
+          <div className={`rounded-xl p-4 text-center ${stats.balance >= 0 ? 'bg-blue-50' : 'bg-amber-50'}`}>
+            <p className="text-sm text-gray-500 mb-1">结余</p>
+            <p className={`text-2xl font-bold ${stats.balance >= 0 ? 'text-blue-600' : 'text-amber-600'}`}>
               ¥{stats.balance.toFixed(2)}
             </p>
           </div>
@@ -107,12 +107,12 @@ const Statistics: React.FC = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-lg font-bold text-text-primary mb-4">支出分类占比</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">支出分类占比</h3>
         
         {pieData.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">📊</div>
-            <p className="text-text-secondary">暂无支出数据</p>
+            <p className="text-gray-500">暂无支出数据</p>
           </div>
         ) : (
           <div>
@@ -158,10 +158,10 @@ const Statistics: React.FC = () => {
                   </div>
                   <div className="flex-1">
                     <div className="flex justify-between mb-1">
-                      <span className="font-medium text-text-primary">{item.name}</span>
-                      <span className="text-danger font-bold">¥{item.value.toFixed(2)}</span>
+                      <span className="font-medium text-gray-900">{item.name}</span>
+                      <span className="text-red-600 font-bold">¥{item.value.toFixed(2)}</span>
                     </div>
-                    <div className="w-full bg-bg-light rounded-full h-2">
+                    <div className="w-full bg-gray-100 rounded-full h-2">
                       <div 
                         className="h-2 rounded-full transition-all"
                         style={{ 
@@ -171,7 +171,7 @@ const Statistics: React.FC = () => {
                       />
                     </div>
                     <div className="flex justify-between mt-1">
-                      <span className="text-xs text-text-secondary">{item.percentage.toFixed(1)}%</span>
+                      <span className="text-xs text-gray-500">{item.percentage.toFixed(1)}%</span>
                     </div>
                   </div>
                 </div>
@@ -182,11 +182,11 @@ const Statistics: React.FC = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-lg font-bold text-text-primary mb-4">🏆 消费排行榜 Top 5</h3>
+        <h3 className="text-lg font-bold text-gray-900 mb-4">🏆 消费排行榜 Top 5</h3>
         
         {topCategories.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-text-secondary">暂无消费数据</p>
+            <p className="text-gray-500">暂无消费数据</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -207,10 +207,10 @@ const Statistics: React.FC = () => {
                     </div>
                     <div className="flex-1">
                       <div className="flex justify-between mb-1">
-                        <span className="font-medium text-text-primary">{item.categoryName}</span>
-                        <span className="text-danger font-bold">¥{item.amount.toFixed(2)}</span>
+                        <span className="font-medium text-gray-900">{item.categoryName}</span>
+                        <span className="text-red-600 font-bold">¥{item.amount.toFixed(2)}</span>
                       </div>
-                      <div className="w-full bg-bg-light rounded-full h-2">
+                      <div className="w-full bg-gray-100 rounded-full h-2">
                         <div 
                           className="h-2 rounded-full transition-all"
                           style={{ 
@@ -220,7 +220,7 @@ const Statistics: React.FC = () => {
                         />
                       </div>
                       <div className="flex justify-between mt-1">
-                        <span className="text-xs text-text-secondary">占支出 {item.percentage.toFixed(1)}%</span>
+                        <span className="text-xs text-gray-500">占支出 {item.percentage.toFixed(1)}%</span>
                       </div>
                     </div>
                   </div>
